@@ -1,0 +1,23 @@
+.is-22px {
+    font-size: 22px !important;
+}
+
+.is-p {
+    color: #001d3d !important;
+}
+
+.is-p-shdw {
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.aboutus-img {
+    width: 480px !important;
+    height: 430px !important;
+    border-radius: 10px !important;
+}
+
+.aboutus-img-wwd {
+    width: 580px !important;
+    height: 692px !important;
+    border-radius: 10px !important;
+}

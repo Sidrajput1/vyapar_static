@@ -1,0 +1,20 @@
+.ht1x {
+    height: 100vh !important;
+}
+
+.videoSign {
+    width: 100%;
+    height: 100vh;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    position: absolute !important;
+    object-fit: cover;
+}
+
+.userinfo{
+    width: 460px !important;
+    height:55vh !important;
+    padding: 18px !important;
+    opacity: 0.78;
+}

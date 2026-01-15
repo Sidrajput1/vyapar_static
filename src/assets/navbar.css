@@ -1,0 +1,49 @@
+.is-drpdwn {
+    background: #e1e6f1ff !important;
+    width: 100%;
+}
+
+#serviceSub {
+    list-style: none;
+}
+
+#serviceSub li {
+    padding-left: 3rem;
+    padding-top: 0.75rem;
+    padding-bottom: 0.2rem;
+    display: flex;
+    align-items: center;
+}
+
+#serviceSub li a {
+    text-decoration: none;
+    color: #fff;
+    font-size: 1rem !important;
+}
+
+@media screen and (min-width: 1024px) {
+    .is-drpdwn {
+        min-width: 1360px !important;
+        height: 420px !important;
+    }
+}
+
+@media screen and (max-width: 1023px) {
+    #dropdown-menu3 {
+        position: absolute !important;
+        width: 100% !important;
+        min-width: auto !important;
+        left: 0 !important;
+        z-index: 1000;
+    }
+
+    .is-drpdwn {
+        max-height: 50vh;
+        /* Adjust height as needed */
+        overflow-y: auto;
+    }
+
+    .dropdown.is-active .dropdown-menu {
+        display: block;
+    }
+}

@@ -1,0 +1,463 @@
+@layer base {
+    :root {
+        --background: 214 45% 10%;
+        --foreground: 210 40% 98%;
+
+        --card: 214 42% 14%;
+        --card-foreground: 210 40% 98%;
+
+        --popover: 214 42% 14%;
+        --popover-foreground: 210 40% 98%;
+
+        /* Golden Amber Primary */
+        --primary: 43 96% 56%;
+        --primary-foreground: 214 45% 10%;
+
+        /* Deep Navy Secondary */
+        --secondary: 214 45% 18%;
+        --secondary-foreground: 210 40% 98%;
+
+        --muted: 214 40% 20%;
+        --muted-foreground: 210 25% 70%;
+
+        --accent: 43 96% 56%;
+        --accent-foreground: 214 45% 10%;
+
+        --destructive: 0 84.2% 60.2%;
+        --destructive-foreground: 210 40% 98%;
+
+        --border: 214 35% 25%;
+        --input: 214 35% 25%;
+        --ring: 43 96% 56%;
+
+        --radius: 0.5rem;
+
+        /* Custom Colors */
+        --navy-deep: 214 45% 8%;
+        --navy-mid: 214 42% 14%;
+        --navy-light: 214 40% 22%;
+        --gold: 43 96% 56%;
+        --gold-light: 43 90% 70%;
+        --gold-dark: 38 92% 45%;
+        --teal-accent: 180 50% 45%;
+
+        /* Gradients */
+        --gradient-hero: linear-gradient(135deg, hsl(214 45% 8%) 0%, hsl(214 42% 18%) 50%, hsl(210 45% 25%) 100%);
+        --gradient-card: linear-gradient(180deg, hsl(214 42% 16%) 0%, hsl(214 42% 12%) 100%);
+        --gradient-gold: linear-gradient(135deg, hsl(43 96% 56%) 0%, hsl(38 92% 50%) 100%);
+
+        /* Shadows */
+        --shadow-glow: 0 0 40px hsla(43, 96%, 56%, 0.15);
+        --shadow-card: 0 10px 40px -10px hsla(214, 45%, 5%, 0.5);
+        --shadow-elevated: 0 25px 50px -12px hsla(214, 45%, 5%, 0.6);
+
+        /* Typography */
+        --font-heading: 'Playfair Display', Georgia, serif;
+        --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+        /* Sidebar */
+        --sidebar-background: 214 45% 10%;
+        --sidebar-foreground: 210 40% 98%;
+        --sidebar-primary: 43 96% 56%;
+        --sidebar-primary-foreground: 214 45% 10%;
+        --sidebar-accent: 214 40% 20%;
+        --sidebar-accent-foreground: 210 40% 98%;
+        --sidebar-border: 214 35% 25%;
+        --sidebar-ring: 43 96% 56%;
+    }
+
+    .dark {
+        --background: 214 45% 10%;
+        --foreground: 210 40% 98%;
+        --card: 214 42% 14%;
+        --card-foreground: 210 40% 98%;
+        --popover: 214 42% 14%;
+        --popover-foreground: 210 40% 98%;
+        --primary: 43 96% 56%;
+        --primary-foreground: 214 45% 10%;
+        --secondary: 214 45% 18%;
+        --secondary-foreground: 210 40% 98%;
+        --muted: 214 40% 20%;
+        --muted-foreground: 210 25% 70%;
+        --accent: 43 96% 56%;
+        --accent-foreground: 214 45% 10%;
+        --destructive: 0 62.8% 30.6%;
+        --destructive-foreground: 210 40% 98%;
+        --border: 214 35% 25%;
+        --input: 214 35% 25%;
+        --ring: 43 96% 56%;
+        --sidebar-background: 214 45% 10%;
+        --sidebar-foreground: 210 40% 98%;
+        --sidebar-primary: 43 96% 56%;
+        --sidebar-primary-foreground: 214 45% 10%;
+        --sidebar-accent: 214 40% 20%;
+        --sidebar-accent-foreground: 210 40% 98%;
+        --sidebar-border: 214 35% 25%;
+        --sidebar-ring: 43 96% 56%;
+    }
+}
+
+@layer base {
+    * {
+        @apply border-border;
+    }
+
+    body {
+        @apply bg-background text-foreground;
+        font-family: var(--font-body);
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        font-family: var(--font-heading);
+    }
+}
+
+/* Custom Bulma Overrides for Dark Theme */
+.navbar {
+    background: transparent !important;
+}
+
+.navbar-item,
+.navbar-link {
+    color: hsl(var(--foreground)) !important;
+}
+
+.navbar-item:hover,
+.navbar-link:hover {
+    color: hsl(var(--primary)) !important;
+    background: transparent !important;
+}
+
+.button.is-primary {
+    background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--gold-dark)) 100%) !important;
+    color: hsl(var(--primary-foreground)) !important;
+    border: none !important;
+    font-weight: 600 !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.button.is-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-glow);
+}
+
+.button.is-outlined {
+    border-color: hsl(var(--foreground) / 0.3) !important;
+    color: hsl(var(--foreground)) !important;
+    background: transparent !important;
+}
+
+.button.is-outlined:hover {
+    border-color: hsl(var(--primary)) !important;
+    color: hsl(var(--primary)) !important;
+    background: transparent !important;
+}
+
+/* Hero Background */
+.hero-gradient {
+    background: var(--gradient-hero);
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-gradient::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(ellipse at 80% 50%, hsla(210, 45%, 30%, 0.4) 0%, transparent 50%);
+    pointer-events: none;
+}
+
+/* 3D Logo Effect */
+.logo-3d {
+    font-size: clamp(10rem, 25vw, 20rem);
+    font-weight: 700;
+    font-family: var(--font-heading);
+    color: transparent;
+    background: linear-gradient(180deg, hsla(210, 40%, 40%, 0.3) 0%, hsla(210, 40%, 25%, 0.15) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    position: absolute;
+    right: 15% !important;
+    top: 50%;
+    transform: translateY(-50%);
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+    text-shadow:
+        2px 2px 0 hsla(210, 40%, 35%, 0.1),
+        4px 4px 0 hsla(210, 40%, 30%, 0.08),
+        6px 6px 0 hsla(210, 40%, 25%, 0.06);
+}
+
+/* Golden Dot Accent */
+.gold-dot {
+    display: inline-block;
+    width: 1.5rem;
+    height: 1.5rem;
+    background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--gold-dark)) 100%);
+    border-radius: 50%;
+    box-shadow: 0 0 20px hsla(43, 96%, 56%, 0.5);
+}
+
+/* Section Styling */
+.section-dark {
+    background: hsl(var(--navy-mid));
+}
+
+.section-gradient {
+    background: linear-gradient(180deg, hsl(var(--navy-deep)) 0%, hsl(var(--navy-mid)) 100%);
+}
+
+/* Service Cards */
+.service-card {
+    background: var(--gradient-card);
+    border: 1px solid hsla(var(--border), 0.5);
+    border-radius: var(--radius);
+    padding: 2rem;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+}
+
+.service-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-elevated);
+    border-color: hsla(var(--primary), 0.3);
+}
+
+.service-card-icon {
+    width: 3.5rem;
+    height: 3.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: hsla(var(--primary), 0.1);
+    border-radius: 0.75rem;
+    margin-bottom: 1.5rem;
+}
+
+.service-card-icon svg {
+    width: 1.75rem;
+    height: 1.75rem;
+    color: hsl(var(--primary));
+}
+
+/* Stats */
+.stat-number {
+    font-size: 3.5rem;
+    font-weight: 700;
+    font-family: var(--font-heading);
+    color: hsl(var(--primary));
+    line-height: 1;
+}
+
+.dropdown-menu {
+    left: -900px !important;
+}
+
+.service-title {
+    border-bottom: 3px solid #FF4500;
+    /* Orange underline */
+    display: inline-block;
+    padding-bottom: 5px;
+    margin-bottom: 1.5rem !important;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+
+.service-list {
+    list-style: none !important;
+    margin: 1.8rem !important;
+    text-align: left !important;
+    display: inline-block;
+    min-width: 260px;
+}
+
+.service-list li {
+    display: block;
+    font-size: 0.95rem;
+    margin-bottom: 0.75rem;
+    color: #4a4a4a;
+}
+
+.service-list li a {
+    display: flex;
+    align-items: center;
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.service-list li a:hover {
+    color: hsl(var(--primary));
+}
+
+.service-list li a svg {
+    margin-right: 8px;
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    color: hsl(var(--primary));
+}
+
+/* Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.animate-fade-in-up {
+    animation: fadeInUp 0.8s ease-out forwards;
+}
+
+.animate-float {
+    animation: float 6s ease-in-out infinite;
+}
+
+.delay-100 {
+    animation-delay: 0.1s;
+}
+
+.delay-200 {
+    animation-delay: 0.2s;
+}
+
+.delay-300 {
+    animation-delay: 0.3s;
+}
+
+.delay-400 {
+    animation-delay: 0.4s;
+}
+
+.delay-500 {
+    animation-delay: 0.5s;
+}
+
+/* Text Gradient */
+.text-gradient-gold {
+    background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--gold-light)) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Scroll Animations */
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+a.navbar-item,
+.navbar-link {
+    background-color: transparent !important;
+}
+
+@font-face {
+    font-family: 'Barlow';
+    font-display: swap;
+    src: url('src/assets/fonts/Barlow/Barlow-Medium.ttf') format('truetype'),
+        url('src/assets/fonts/Barlow/Barlow-Medium.ttf') format('truetype');
+    font-weight: 500;
+    font-style: normal;
+}
+
+.barlow {
+    font-family: Barlow !important;
+}
+
+.is-overlay {
+    background-color: rgba(0, 0, 0, 0.5);
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    z-index: 99 !important;
+}
+
+.navbar-brand a:nth-child(1):hover::after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 0.2rem;
+    background: hsl(var(--primary));
+}
+
+
+.navbar-menu .navbar-end .navbar-item:nth-child(-n+8):not(.dropdown .navbar-item):hover::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    left: 0;
+    right: 0;
+    bottom: 5%;
+    height: 0.2rem;
+    background: hsl(var(--primary));
+}
+
+.navbar-menu .navbar-end .dropdown:hover::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    left: 0;
+    right: 0;
+    bottom: 5%;
+    height: 0.2rem;
+    background: hsl(var(--primary));
+}
+
+@media screen and (max-width: 768px) {
+    .dropdown {
+        justify-content: center !important;
+    }
+
+    .navbar-end .navbar-item {
+        text-align: left !important;
+    }
+
+    .navbar-end .dropdown {
+        display: flex;
+        justify-content: left !important;
+    }
+
+    .reveal {
+        padding: 40px !important;
+    }
+}

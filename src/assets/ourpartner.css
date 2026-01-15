@@ -1,0 +1,51 @@
+.partners-section {
+    padding: 60px 0;
+    background-color: #f8f9fa;
+    text-align: center;
+}
+
+.partners-title {
+    font-size: 2rem;
+    color: #333;
+    margin-bottom: 40px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    position: relative;
+}
+
+.partners-title::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 3px;
+    background: #e74c3c;
+    margin: 15px auto 0;
+}
+
+.partner-logo-wrapper {
+    margin: 0 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100px;
+    transition: transform 0.3s ease;
+}
+
+.partner-logo-wrapper:hover {
+    transform: scale(1.1);
+}
+
+.partner-logo {
+    height: 60px;
+    width: auto;
+    object-fit: contain;
+    filter: grayscale(100%);
+    opacity: 0.6;
+    transition: all 0.3s ease-in-out;
+}
+
+.partner-logo-wrapper:hover .partner-logo {
+    filter: grayscale(0%);
+    opacity: 1;
+}

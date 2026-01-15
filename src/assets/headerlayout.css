@@ -1,0 +1,18 @@
+.is-fullht {
+    min-height: 70vh !important;
+}
+
+.is-fullht .hero-body {
+    align-items: center;
+    display: flex;
+}
+
+@media screen and (max-width: 768px) {
+    #headerLayout p {
+        padding-left: 0.75rem !important;
+    }
+
+    #headerLayout h1 {
+        padding-left: 0.75rem !important;
+    }
+}

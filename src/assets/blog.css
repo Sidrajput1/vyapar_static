@@ -1,0 +1,54 @@
+.blog-list ul {
+    list-style: none;
+}
+
+.blog-list li {
+    text-align: left;
+    margin-bottom: 5px;
+}
+
+.blog-list li article {
+    border-radius: 10px;
+    border: 2px solid rgb(9, 64, 227);
+    padding: 10px;
+}
+
+.blog-list li article:hover,
+.blog-list li article:hover .media-left,
+.blog-list li article:hover .content p {
+    border-color: aqua;
+    border-style: solid;
+    color: chartreuse;
+}
+
+.blog-list li article .content p {
+    border-width: 0 0 0 2px;
+    border-color: rgb(9, 64, 227);
+    border-style: solid;
+    padding-left: 10px;
+}
+
+.blog-list li article .content p a {
+    color: #000 !important;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.blog-list li article:hover .content p a strong {
+    color:coral;
+}
+
+.blog-list li article .media-left {
+    border-width: 0 0 2px 0;
+    border-color: rgb(9, 64, 227);
+    border-style: solid;
+}
+
+.blog-list li article figure p {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.blog-list li article figure {
+    margin-right: 0px;
+}

@@ -1,0 +1,58 @@
+.service-comps {
+    list-style-type: disc !important;
+    padding-left: 2rem !important;
+    margin: 0 !important;
+}
+
+.service-comps li {
+    margin-bottom: 0.75rem;
+    text-transform: capitalize;
+    font-family: barlow;
+}
+
+.service-comps li a {
+    text-decoration: none;
+    color: var(--black);
+    font-weight: 550;
+}
+
+.service-comps li:hover {
+    cursor: pointer;
+    color: var(--gold);
+    text-shadow: 0 0 5px var(--gold);
+}
+
+.service-comps li span {
+    display: inline-block !important;
+    transition: all 0.3s ease-in-out;
+}
+
+.service-comps li:hover span {
+    animation-name: shakeX;
+    animation-duration: 1s;
+}
+
+@keyframes shakeX {
+    from,
+    to {
+        -webkit-transform: translate3d(0, 0, 0);
+        transform: translate3d(0, 0, 0);
+    }
+
+    10%,
+    30%,
+    50%,
+    70%,
+    90% {
+        -webkit-transform: translate3d(-10px, 0, 0);
+        transform: translate3d(-10px, 0, 0);
+    }
+
+    20%,
+    40%,
+    60%,
+    80% {
+        -webkit-transform: translate3d(10px, 0, 0);
+        transform: translate3d(10px, 0, 0);
+    }
+}
